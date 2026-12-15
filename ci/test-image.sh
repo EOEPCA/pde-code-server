@@ -14,10 +14,16 @@ actual="$(docker image inspect --format '{{.Os}}/{{.Architecture}}' "$image")"
 docker run --rm --network none --platform "$platform" --entrypoint bash \
   -v "$repo_dir/ci:/opt/image-ci:ro" "$image" /opt/image-ci/test-runtime.sh
 docker run --rm --platform "$platform" --entrypoint bash "$image" -exc '
-  test "$(id -u)" = 1000
-  test "$UID" = 1000
+  test "$(id -u)" = 1001
+  test "$UID" = 1001
   test "$(id -un)" = jovyan
   test "$(id -g)" = 100
+  # Platforms start pods with an explicit UID: it must resolve to jovyan and
+  # own the rootless Podman ranges and runtime directory.
+  test "$(getent passwd 1001 | cut -d: -f1)" = jovyan
+  grep -q "^jovyan:" /etc/subuid
+  grep -q "^jovyan:" /etc/subgid
+  test "$(stat -c %u:%g:%a /run/user/1001)" = 1001:100:700
   . /etc/os-release
   test "$ID" = fedora
   test "$VERSION_ID" = 44
@@ -58,8 +64,8 @@ import shutil
 import struct
 import sys
 
-assert os.environ["UID"] == "1000"
-assert os.getuid() == 1000
+assert os.environ["UID"] == "1001"
+assert os.getuid() == 1001
 machine = {"amd64": 62, "arm64": 183}[sys.argv[1]]
 executables = ["/opt/code-server/lib/node", shutil.which("node"), shutil.which("trivy"),
                "/opt/hatch-venv/bin/python", "/opt/calrissian-venv/bin/python"]

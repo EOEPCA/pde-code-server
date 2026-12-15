@@ -35,7 +35,7 @@ done
 [[ "$ready" == true ]] || { docker logs "$name-s3"; exit 1; }
 # Match a PVC made writable through the chart's fsGroup=100.
 docker run --rm --platform "$platform" --user root --entrypoint bash \
-  -v "$name-workspace:/workspace" "$image" -exc 'chown 1000:100 /workspace'
+  -v "$name-workspace:/workspace" "$image" -exc 'chown 1001:100 /workspace'
 docker run --name "$name-init" --platform "$platform" --network "$name" \
   --entrypoint bash -v "$name-workspace:/workspace" \
   -v "$fixtures:/opt/init:ro" "$image" -exc '

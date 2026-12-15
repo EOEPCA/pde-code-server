@@ -3,7 +3,7 @@
 set -Eeuo pipefail
 trap 'printf "ERROR %s:%s: %s (exit %s)\n" "${BASH_SOURCE[0]:-$0}" "$LINENO" "$BASH_COMMAND" "$?" >&2' ERR
 script_dir="$(cd "$(dirname "$0")" && pwd)"
-test "$(id -u)" = 1000
+test "$(id -u)" = 1001
 # Fail publication if the temporary compatibility exception is lost.
 [[ "$(podman --version)" =~ ^podman\ version\ 4\.9\.[0-9]+$ ]]
 test -w /opt/conda/bin
