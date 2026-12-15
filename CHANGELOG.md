@@ -7,6 +7,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## Unreleased
 
+- **Breaking:** restore the `jovyan` UID to 1001 (GID 100 unchanged), with its
+  subordinate UID/GID ranges and `/run/user/1001`. The published 1.4.0 image
+  runs `jovyan` as UID 1000, unlike 1.3.0 and the 1.4.0 entry below, so pods
+  started as UID 1001 had no passwd entry and no rootless Podman ranges.
+  Run the main and init containers as UID 1001; workspaces written as UID 1000
+  must be chowned to 1001. Any future change of this UID is a breaking change.
+- Check in CI that UID 1001 resolves to `jovyan` and owns the subordinate ID
+  ranges and the runtime directory.
 - Remove GDAL's temporary build toolchain and unused development dependencies
   in the build layer, retaining PROJ/data and linked runtime libraries. Add a
   compressed-raster and reprojection regression check.
