@@ -4,13 +4,21 @@ Notable project changes are recorded here for users and contributors.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
 
-## Unreleased
+## [1.5.0] - 2026-12-17
 
+- **Breaking:** restore the `jovyan` UID to 1001 (GID 100 unchanged), with its
+  subordinate UID/GID ranges and `/run/user/1001`. The published 1.4.0 image
+  runs `jovyan` as UID 1000, unlike 1.3.0 and the 1.4.0 entry below, so pods
+  started as UID 1001 had no passwd entry and no rootless Podman ranges.
+  Run the main and init containers as UID 1001; workspaces written as UID 1000
+  must be chowned to 1001. Any future change of this UID is a breaking change.
+- Check in CI that UID 1001 resolves to `jovyan` and owns the subordinate ID
+  ranges and the runtime directory.
 - Remove GDAL's temporary build toolchain and unused development dependencies
   in the build layer, retaining PROJ/data and linked runtime libraries. Add a
   compressed-raster and reprojection regression check.
-
 - Give rootless Podman's UID/GID mapping helpers the setuid permissions needed
   to unpack images containing additional user/group IDs, including Python slim.
 - Test actual nested rootless Podman builds and non-root execution on both CI
@@ -133,7 +141,8 @@ at the earliest Git tag.
   tooling versions, and install code-server 4.108.1 from its release tarball.
 - Refactor the CI container build and publishing workflow.
 
-[Unreleased]: https://github.com/EOEPCA/pde-code-server/compare/v1.4.0...HEAD
+[Unreleased]: https://github.com/EOEPCA/pde-code-server/compare/v1.5.0...HEAD
+[1.5.0]: https://github.com/EOEPCA/pde-code-server/compare/v1.4.0...v1.5.0
 [1.4.0]: https://github.com/EOEPCA/pde-code-server/compare/v1.3.0...v1.4.0
 [1.3.0]: https://github.com/EOEPCA/pde-code-server/compare/v1.2.0...v1.3.0
 [1.2.0]: https://github.com/EOEPCA/pde-code-server/compare/v1.1.0...v1.2.0
