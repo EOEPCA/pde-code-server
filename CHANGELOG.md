@@ -4,8 +4,9 @@ Notable project changes are recorded here for users and contributors.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
 
-## Unreleased
+## [1.5.0] - 2026-12-17
 
 - **Breaking:** restore the `jovyan` UID to 1001 (GID 100 unchanged), with its
   subordinate UID/GID ranges and `/run/user/1001`. The published 1.4.0 image
@@ -18,7 +19,6 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Remove GDAL's temporary build toolchain and unused development dependencies
   in the build layer, retaining PROJ/data and linked runtime libraries. Add a
   compressed-raster and reprojection regression check.
-
 - Give rootless Podman's UID/GID mapping helpers the setuid permissions needed
   to unpack images containing additional user/group IDs, including Python slim.
 - Test actual nested rootless Podman builds and non-root execution on both CI
@@ -141,7 +141,8 @@ at the earliest Git tag.
   tooling versions, and install code-server 4.108.1 from its release tarball.
 - Refactor the CI container build and publishing workflow.
 
-[Unreleased]: https://github.com/EOEPCA/pde-code-server/compare/v1.4.0...HEAD
+[Unreleased]: https://github.com/EOEPCA/pde-code-server/compare/v1.5.0...HEAD
+[1.5.0]: https://github.com/EOEPCA/pde-code-server/compare/v1.4.0...v1.5.0
 [1.4.0]: https://github.com/EOEPCA/pde-code-server/compare/v1.3.0...v1.4.0
 [1.3.0]: https://github.com/EOEPCA/pde-code-server/compare/v1.2.0...v1.3.0
 [1.2.0]: https://github.com/EOEPCA/pde-code-server/compare/v1.1.0...v1.2.0
